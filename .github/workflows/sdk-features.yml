@@ -13,10 +13,13 @@ on:
       ABLY_AWS_ACCOUNT_ID_SDK:
         required: true
 
+permissions: {}
+
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       deployments: write
       id-token: write
     steps:
