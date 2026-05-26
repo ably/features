@@ -23,24 +23,24 @@ jobs:
       deployments: write
       id-token: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3
         with:
           submodules: 'recursive'
           persist-credentials: false
 
-      - uses: ably/features-action@v1
+      - uses: ably/features-action@ff8a5737341795275572b1c6ce37d9169a7b564a # v1
         id: features
 
       - name: Configure AWS Credentials
         # at some point AWS will release a `v2` of this action. See:
         # https://github.com/aws-actions/configure-aws-credentials/issues/489#issuecomment-1278145876
-        uses: aws-actions/configure-aws-credentials@v1-node16
+        uses: aws-actions/configure-aws-credentials@e1e17a757e536f70e52b5a12b2e8d1d1c60e04ef # v1-node16
         with:
           aws-region: eu-west-2
           role-to-assume: arn:aws:iam::${{ secrets.ABLY_AWS_ACCOUNT_ID_SDK }}:role/ably-sdk-builds-${{ inputs.repository-name }}
           role-session-name: "${{ github.run_id }}-${{ github.run_number }}"
 
-      - uses: ably/sdk-upload-action@v2
+      - uses: ably/sdk-upload-action@4e694297f208b72b5a9f6b1248a1556f19f821d6 # v2
         with:
           sourcePath: ${{ steps.features.outputs.matrix-path }}
           githubToken: ${{ secrets.GITHUB_TOKEN }}
